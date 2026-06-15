@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AnimeHub</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="site-shell">
+      <header class="topbar">
+        <a class="logo" href="/" aria-label="AnimeHub">
+          <img src="logo.png" alt="" />
+          <span>A.</span>
+        </a>
+        <nav class="nav" aria-label="Основная навигация">
+          <a href="/" data-nav="home">Главная</a>
+          <a href="#popular">Каталог</a>
+          <a href="#newEpisodes">Онгоинги</a>
+          <a href="#popular">Анонсы</a>
+          <a href="#popular">Подборки</a>
+        </nav>
+        <form class="top-search" id="searchForm">
+          <input id="searchInput" type="search" placeholder="Поиск" autocomplete="off" readonly />
+          <button type="submit" aria-label="Искать">⌕</button>
+        </form>
+        <button class="login-button" id="authOpen" type="button">Войти</button>
+      </header>
+
+      <section class="home-page" id="catalog">
+        <section class="continue-card" id="continueCard">
+          <div class="section-head section-head--compact">
+            <h2>Продолжить просмотр</h2>
+          </div>
+          <article class="watch-progress" id="continueWatch">
+            <div class="progress-cover"></div>
+            <div>
+              <h3>Выбери аниме</h3>
+              <p>Последний просмотр сохранится локально</p>
+              <div class="progress-line"><span></span></div>
+            </div>
+            <button type="button" class="round-play">▶</button>
+          </article>
+        </section>
+
+        <section class="poster-section" id="newEpisodes">
+          <div class="section-head">
+            <h2>Новые серии</h2>
+            <button class="link-button" type="button" data-scroll="#popular">Смотреть все ›</button>
+          </div>
+          <div class="poster-grid poster-grid--new" id="newGrid"></div>
+        </section>
+
+        <section class="poster-section" id="popular">
+          <div class="section-head">
+            <h2>Популярное</h2>
+            <button class="link-button" id="reloadCatalog" type="button">Обновить ›</button>
+          </div>
+          <div class="poster-grid" id="popularGrid"></div>
+        </section>
+
+        <section class="poster-section">
+          <div class="section-head">
+            <h2>Результаты поиска</h2>
+          </div>
+          <div class="results" id="searchResults"></div>
+        </section>
+
+        <nav class="bottom-nav" aria-label="Нижняя навигация">
+          <a href="#popular">▦<span>Каталог</span></a>
+          <a href="#newEpisodes">◴<span>Онгоинги</span></a>
+          <a href="#popular">♧<span>Анонсы</span></a>
+          <a href="#popular">♡<span>Закладки</span></a>
+          <a href="#catalog">☻<span>Профиль</span></a>
+        </nav>
+      </section>
+
+      <section class="search-modal" id="searchModal" hidden>
+        <div class="search-modal__panel">
+          <div class="search-modal__head">
+            <div>
+              <p class="eyebrow">Быстрый поиск</p>
+              <h2>Найти аниме</h2>
+            </div>
+            <button class="search-close" id="closeSearch" type="button" aria-label="Закрыть">×</button>
+          </div>
+          <form class="search-modal__form" id="modalSearchForm">
+            <input id="modalSearchInput" type="search" placeholder="Название, сезон или франшиза" autocomplete="off" />
+            <button type="submit">Искать</button>
+          </form>
+          <div class="modal-results" id="searchModalResults"></div>
+        </div>
+      </section>
+
+      <section class="search-modal" id="authModal" hidden>
+        <div class="search-modal__panel auth-panel">
+          <div class="search-modal__head">
+            <div>
+              <p class="eyebrow">Аккаунт</p>
+              <h2>Вход / регистрация</h2>
+            </div>
+            <button class="search-close" id="authClose" type="button" aria-label="Закрыть">×</button>
+          </div>
+          <button class="google-button" type="button" disabled>Google OAuth: нужны ключи Google Console</button>
+          <form class="auth-form" id="authForm">
+            <input id="authUsername" type="text" placeholder="@username" autocomplete="username" />
+            <input id="authEmail" type="email" placeholder="email для регистрации" autocomplete="email" />
+            <input id="authPassword" type="password" placeholder="пароль" autocomplete="current-password" />
+            <div class="auth-actions">
+              <button type="submit" data-mode="login">Войти</button>
+              <button type="submit" data-mode="register">Создать аккаунт</button>
+            </div>
+          </form>
+          <p class="player-status" id="authStatus"></p>
+        </div>
+      </section>
+
+      <section class="detail-page" id="detailPage" hidden>
+        <div class="breadcrumbs">
+          <a href="/" id="backToCatalog">Главная</a>
+          <span>Каталог</span>
+          <span id="crumbTitle">Аниме</span>
+        </div>
+
+        <section class="anime-hero">
+          <div class="poster-column">
+            <div class="anime-poster" id="profilePoster"><span>忍</span></div>
+            <div class="poster-actions">
+              <button class="watch-button" id="scrollToPlayer" type="button">▶ Смотреть</button>
+              <a class="bookmark-button" id="openKodikLink" href="#" target="_blank" rel="noreferrer">☆</a>
+            </div>
+          </div>
+
+          <article class="anime-info">
+            <h1 id="profileTitle">Аниме</h1>
+            <p class="subtitle" id="profileSubtitle">Anime / 2026</p>
+            <div class="chips">
+              <span id="profileScoreChip">★ -</span>
+              <span id="profileYearChip">2026</span>
+              <span id="profileDurationChip">24 мин.</span>
+              <span id="profileKind">TV Сериал</span>
+              <span id="profileSeasonChip">1 сезон</span>
+              <span id="profileSeriesChip">0 серий</span>
+              <span class="age-chip">18+</span>
+            </div>
+            <p class="description" id="profileDescription">Описание загружается.</p>
+            <dl class="meta-list">
+              <dt>Жанры:</dt>
+              <dd id="profileGenres">-</dd>
+              <dt>Студия:</dt>
+              <dd id="profileStudio">-</dd>
+              <dt>Статус:</dt>
+              <dd id="profileStatus">-</dd>
+            </dl>
+          </article>
+
+          <aside class="rating-panel">
+            <p>Рейтинг Shikimori</p>
+            <div class="rating-big" id="profileScore">-</div>
+            <div class="stars">★★★★★</div>
+            <small id="profileVotes">оценки зрителей</small>
+            <div class="rating-bars">
+              <span><b style="width:70%"></b></span>
+              <span><b style="width:20%"></b></span>
+              <span><b style="width:6%"></b></span>
+              <span><b style="width:2%"></b></span>
+              <span><b style="width:1%"></b></span>
+            </div>
+          </aside>
+        </section>
+
+        <section class="episodes-section" id="watch">
+          <div class="tabs">
+            <button class="is-active" type="button">Сезоны и серии</button>
+            <button type="button">Связанные</button>
+            <button type="button">Отзывы</button>
+          </div>
+          <div class="season-row" id="seasonRow"></div>
+          <div class="episode-list" id="episodeList"></div>
+        </section>
+
+        <section class="player-card">
+          <div class="player-head">
+            <div>
+              <p class="eyebrow">Kodik Player</p>
+              <h2 id="currentEpisodeTitle">1 серия</h2>
+            </div>
+            <a class="ghost-link" id="openKodikLinkTop" href="#" target="_blank" rel="noreferrer">Открыть</a>
+          </div>
+          <iframe id="kodikFrame" title="Kodik player" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <p class="player-status" id="playerStatus">Плеер формируется в iframe.</p>
+        </section>
+
+        <section class="poster-section">
+          <div class="section-head">
+            <h2>Похожие аниме</h2>
+          </div>
+          <div class="related-grid" id="relatedGrid"></div>
+        </section>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
